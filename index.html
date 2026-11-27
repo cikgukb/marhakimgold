@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarhakimGold | Simpan Emas Serendah RM50 dengan KAB Gold</title>
+<meta name="description" content="MarhakimGold – konsultan rasmi KAB Gold. Mula simpan emas patuh syariah serendah RM50. 100% milik Bumiputera Muslim, emas boleh difizikalkan, mesra Ar-Rahnu.">
+<meta property="og:title" content="MarhakimGold – Simpan Emas Serendah RM50">
+<meta property="og:description" content="Tukar RM50 pertama anda jadi simpanan emas dengan KAB Gold.">
+<meta property="og:image" content="assets/hero-rm50.webp">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a08;--bg2:#13110d;--card:#1a1712;--line:#2e2919;
+  --gold:#d4af37;--gold2:#f3d98b;--gold3:#a8822a;
+  --text:#f4efe4;--muted:#b9b09c;
+  --grad:linear-gradient(135deg,#f6e3a1 0%,#d4af37 45%,#9c7524 100%);
+  --r:18px;--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:1.1;letter-spacing:.2px}
+.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+section{padding:96px 0;position:relative}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.sec-head h2{font-size:clamp(2rem,4.5vw,3.1rem);margin-bottom:14px}
+.sec-head p{color:var(--muted)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:800;font-size:.98rem;transition:.25s;cursor:pointer;border:0}
+.btn-gold{background:var(--grad);color:#1a1405;box-shadow:0 10px 30px -10px rgba(212,175,55,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(212,175,55,.8)}
+.btn-ghost{border:1.5px solid var(--gold);color:var(--gold2)}
+.btn-ghost:hover{background:rgba(212,175,55,.1)}
+.btn svg{width:20px;height:20px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,10,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700}
+.brand img{width:42px;height:42px}
+.menu{display:flex;gap:22px;font-size:.88rem;white-space:nowrap;font-weight:600;color:var(--muted)}
+.menu a:hover{color:var(--gold2)}
+.nav .btn{padding:10px 20px;font-size:.88rem}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer}
+.burger svg{width:28px;height:28px}
+@media(max-width:1240px){
+  .menu{position:fixed;top:70px;left:0;right:0;flex-direction:column;gap:0;background:#0b0a08;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
+  .menu.open{max-height:520px}
+  .menu a{padding:14px 20px;border-top:1px solid var(--line)}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+
+/* hero */
+.hero{padding:150px 0 90px;background:
+  radial-gradient(900px 500px at 85% 20%,rgba(212,175,55,.18),transparent 60%),
+  radial-gradient(700px 400px at 0% 100%,rgba(212,175,55,.08),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:22px}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:32px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
+.trust{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--gold2)}
+.hero-img{position:relative}
+.hero-img img{border-radius:24px;border:1px solid rgba(212,175,55,.35);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 8px rgba(212,175,55,.06)}
+.hero-badge{position:absolute;left:-24px;bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
+.hero-badge img{width:46px;height:46px;border:0;box-shadow:none;border-radius:50%}
+.hero-badge b{display:block;font-size:1.25rem;color:var(--gold2)}
+.hero-badge span{font-size:.8rem;color:var(--muted)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:120px}.hero-img{max-width:440px;margin:0 auto}.hero-badge{left:12px}}
+
+/* cards */
+.grid{display:grid;gap:22px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:.25s}
+.card:hover{border-color:rgba(212,175,55,.45);transform:translateY(-3px)}
+.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(212,175,55,.12);color:var(--gold);margin-bottom:18px}
+.icon svg{width:26px;height:26px}
+.card h3{font-size:1.45rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* steps */
+.steps{counter-reset:s}
+.step{position:relative;padding-top:88px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:22px;left:28px;font-family:"Cormorant Garamond",serif;font-size:3.2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+
+/* sedar */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.list{list-style:none;display:grid;gap:14px;margin:24px 0 32px}
+.list li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.list li b{display:block;color:var(--gold2)}
+.list li span{color:var(--muted);font-size:.93rem}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#1a1405;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.poster-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.poster-pair img,.shot{border-radius:16px;border:1px solid var(--line);cursor:zoom-in;transition:.25s}
+.poster-pair img:hover,.shot:hover{border-color:var(--gold)}
+.poster-pair img:nth-child(2){margin-top:40px}
+
+/* rahnu */
+.states{columns:3 220px;column-gap:22px}
+.state{break-inside:avoid;margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.state h4{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.state ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.state li{font-size:.85rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.partner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px;padding:22px 26px;border-radius:var(--r);border:1px solid rgba(212,175,55,.35);background:linear-gradient(120deg,rgba(212,175,55,.12),transparent)}
+.partner p{max-width:640px}
+
+/* testi / promo */
+.masonry{columns:2 300px;column-gap:20px}
+.masonry img{margin-bottom:20px;width:100%}
+
+/* team */
+.founder{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center;margin-bottom:56px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;overflow:hidden}
+.founder img{height:340px;object-fit:contain;margin:0 auto;border-radius:14px}
+.founder h3{font-size:2.2rem}
+.founder .role{color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;margin-bottom:14px;display:block}
+@media(max-width:700px){.founder{grid-template-columns:1fr;text-align:center}}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,1fr)}}
+.member{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:center;transition:.25s}
+.member:hover{border-color:var(--gold);transform:translateY(-3px)}
+.member .ph{height:250px;background:radial-gradient(circle at 50% 80%,rgba(212,175,55,.25),transparent 70%);display:flex;align-items:flex-end;justify-content:center}
+.member .ph img{height:100%;width:auto;object-fit:contain}
+.member h4{font-family:Manrope;font-size:1rem;padding:14px 10px 4px}
+.member small{display:block;color:var(--muted);padding-bottom:16px;font-size:.8rem}
+
+/* sop */
+.sop{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;counter-reset:sop}
+@media(max-width:700px){.sop{grid-template-columns:1fr}}
+.sop a{counter-increment:sop;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;font-weight:600;transition:.2s}
+.sop a::before{content:counter(sop,decimal-leading-zero);color:var(--gold);font-weight:800;font-size:.8rem;min-width:22px}
+.sop a::after{content:"↗";margin-left:auto;color:var(--muted)}
+.sop a:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* presentation */
+.embed{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,55,.35);box-shadow:0 40px 80px -30px #000}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* cta band */
+.cta-band{text-align:center;padding:80px 28px;border-radius:28px;background:
+  radial-gradient(600px 300px at 50% 0%,rgba(243,217,139,.25),transparent 70%),linear-gradient(180deg,#1d1810,#0f0d09);border:1px solid rgba(212,175,55,.4)}
+.cta-band h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px}
+.cta-band p{color:var(--muted);margin-bottom:30px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.socials{display:flex;gap:12px;margin-top:14px}
+.socials a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold2);transition:.2s}
+.socials a:hover{background:var(--gold);color:#1a1405}
+.socials svg{width:20px;height:20px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
+
+/* floating wa */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.2s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px;color:#fff}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:92vh;border-radius:12px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6c0-.9.6-1 1-1h2.5V1.5H14C10.7 1.5 10 4 10 5.6V8H7.5v3.6H10V22.5h4V11.6h3l.4-3.6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brand"><img src="assets/logo.webp" alt="Logo MarhakimGold"><span class="gold">MarhakimGold</span></a>
+    <nav class="menu" id="menu">
+      <a href="#sedaremas">#SedarEmas</a>
+      <a href="#ar-rahnu">Ar-Rahnu</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#konsultan">Konsultan MiG</a>
+      <a href="#promosi">Promosi</a>
+      <a href="#sop">Manual SOP</a>
+      <a href="#presentation">KAB Presentation</a>
+      <a href="#korporat">Info Korporat</a>
+    </nav>
+    <a class="btn btn-gold" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Buka Akaun</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Selamat Datang ke MarhakimGold</span>
+      <h1>Tukar <span class="gold">RM50 pertama</span> anda jadi simpanan emas.</h1>
+      <p class="lead">Mula simpan emas patuh syariah bersama KAB Gold — mudah, selamat dan boleh dimulakan dari telefon anda dalam beberapa minit.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Buka Akaun Percuma <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="https://wa.link/oxd84y" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Tanya Konsultan</a>
+      </div>
+      <div class="trust">
+        <span class="chip">✓ Patuh Syariah</span>
+        <span class="chip">✓ 100% Milik Bumiputera Muslim</span>
+        <span class="chip">✓ Boleh Difizikalkan</span>
+        <span class="chip">✓ Mesra Ar-Rahnu</span>
+      </div>
+    </div>
+    <div class="hero-img reveal">
+      <img src="assets/hero-rm50.webp" alt="Simpan emas anda serendah RM50" width="800" height="800">
+      <div class="hero-badge"><img src="assets/logo.webp" alt=""><div><b>Serendah RM50</b><span>Akaun uncang emas percuma</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KENAPA KAB -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kenapa KAB Gold</span>
+      <h2>Simpanan emas yang <span class="gold">anda boleh percaya</span></h2>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Patuh Syariah</h3><p>Disahkan dan dipandu oleh penasihat syariah.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div><h3>100% Bumiputera</h3><p>Syarikat 100% milik Bumiputera Muslim.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l3-8h12l3 8z"/><path d="M8 9l1.5-4h5L16 9"/></svg></div><h3>Emas Fizikal</h3><p>Simpanan anda 100% boleh ditukar kepada emas fizikal.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></div><h3>Mesra Ar-Rahnu</h3><p>Diterima di rangkaian Ar-Rahnu seluruh Malaysia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 LANGKAH -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Mudah &amp; Selamat</span>
+      <h2>3 langkah mula <span class="gold">simpan emas</span></h2>
+    </div>
+    <div class="grid g3 steps">
+      <div class="card step reveal"><h3>Daftar akaun</h3><p>Klik “Buka Akaun” atau imbas kod QR. Pendaftaran percuma.</p></div>
+      <div class="card step reveal"><h3>Beli serendah RM50</h3><p>Beli emas ke dalam Uncang Emas anda, mengikut kemampuan.</p></div>
+      <div class="card step reveal"><h3>Simpan atau keluarkan</h3><p>Terus simpan untuk masa depan, atau keluarkan sebagai emas fizikal bila perlu.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:40px" class="reveal"><a class="btn btn-gold" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Mula Sekarang <svg><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- SEDAR EMAS -->
+<section class="alt" id="sedaremas">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">#SedarEmas</span>
+      <h2 style="font-size:clamp(2rem,4.5vw,3.1rem);margin-bottom:14px">Kenapa emas <span class="gold">penting?</span></h2>
+      <p style="color:var(--muted)">Untuk menjamin kesenangan masa hadapan, digalakkan simpan <b style="color:var(--gold2)">10% daripada gaji</b> — dipelbagaikan dalam ASB, simpanan bank dan emas.</p>
+      <ul class="list">
+        <li><span class="num">1</span><div><b>Sentiasa diminati</b><span>Diminati semua lapisan masyarakat tanpa mengira bangsa dan agama.</span></div></li>
+        <li><span class="num">2</span><div><b>Mudah lentur</b><span>Boleh dibentuk tanpa mudah patah atau berkarat.</span></div></li>
+        <li><span class="num">3</span><div><b>Pelbagai fungsi</b><span>Perhiasan, simpanan atau kecairan kewangan — ikut matlamat anda.</span></div></li>
+        <li><span class="num">4</span><div><b>Diiktiraf Al-Quran</b><span>Diiktiraf sebagai harta yang disukai manusia.</span></div></li>
+        <li><span class="num">5</span><div><b>Wang sebenar</b><span>Digunakan sejak ribuan tahun dan terbukti mengekalkan nilai.</span></div></li>
+      </ul>
+      <a class="btn btn-gold" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Buka Akaun KAB Gold</a>
+    </div>
+    <div class="poster-pair reveal">
+      <img src="assets/sedar-1.webp" alt="3 langkah mudah membeli dan menyimpan emas" loading="lazy">
+      <img src="assets/sedar-2.webp" alt="Emas aset yang paling unik" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- AR RAHNU -->
+<section id="ar-rahnu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ar-Rahnu</span>
+      <h2>Emas anda, <span class="gold">mudah dicairkan</span></h2>
+      <p>Perlukan tunai segera? Pajak emas KAB anda secara Islamik di cawangan Ar-Rahnu rakan kami.</p>
+    </div>
+    <div class="partner reveal">
+      <p>KAB menjalankan kolaborasi bersama <b class="gold">Koperasi Sahabat Amanah Ikhtiar Malaysia Berhad (Koop Sahabat)</b> serta pelbagai institusi Ar-Rahnu lain.</p>
+      <a class="btn btn-ghost" href="https://koopsahabat.my/" target="_blank" rel="noopener">Laman Koop Sahabat ↗</a>
+    </div>
+    <div class="split" style="align-items:start">
+      <div class="states reveal" style="columns:2 200px">
+        <div class="state"><h4>Selangor / KL</h4><ul><li>Meru Klang</li><li>Shah Alam</li><li>Banting</li><li>Sungai Besar</li><li>Batang Kali</li><li>Wangsa Melawati</li><li>Bandar Sri Damansara</li></ul></div>
+        <div class="state"><h4>Perak</h4><ul><li>Teluk Intan</li><li>Manjung</li><li>Kuala Kangsar</li><li>Ipoh</li></ul></div>
+        <div class="state"><h4>Kedah</h4><ul><li>Jitra</li><li>Alor Setar</li><li>Pendang</li><li>Langkawi</li></ul></div>
+        <div class="state"><h4>Kelantan</h4><ul><li>Pasir Tumboh</li><li>Pengkalan Chepa</li><li>Bachok</li></ul></div>
+        <div class="state"><h4>Terengganu</h4><ul><li>Jertih</li><li>Gong Badak</li><li>Kemaman</li><li>Setiu</li></ul></div>
+        <div class="state"><h4>Pahang</h4><ul><li>Mentakab</li><li>Kuantan</li></ul></div>
+        <div class="state"><h4>Johor</h4><ul><li>Batu Pahat</li><li>Kluang</li><li>Pontian</li></ul></div>
+        <div class="state"><h4>Sarawak</h4><ul><li>Kuching</li><li>Kota Samarahan</li><li>Miri</li></ul></div>
+        <div class="state"><h4>Sabah</h4><ul><li>Tawau</li></ul></div>
+        <div class="state"><h4>Negeri Sembilan</h4><ul><li>Port Dickson</li></ul></div>
+        <div class="state"><h4>Melaka</h4><ul><li>Ayer Keroh</li></ul></div>
+        <div class="state"><h4>Pulau Pinang</h4><ul><li>Bertam</li></ul></div>
+      </div>
+      <img class="shot reveal" src="assets/arrahnu.webp" alt="Senarai Ar-Rahnu yang menerima gadaian produk KAB Gold" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="alt" id="testimoni">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Testimoni</span>
+      <h2>Apa kata <span class="gold">penyimpan emas</span> kami</h2>
+      <p>Kisah sebenar pelanggan yang telah mula menyimpan emas bersama MarhakimGold.</p>
+    </div>
+    <div class="masonry reveal">
+      <img class="shot" src="assets/testi-1.webp" alt="Testimoni pelanggan 1" loading="lazy">
+      <img class="shot" src="assets/testi-2.webp" alt="Testimoni pelanggan 2" loading="lazy">
+      <img class="shot" src="assets/testi-3.webp" alt="Testimoni pelanggan 3" loading="lazy">
+      <img class="shot" src="assets/testi-4.webp" alt="Testimoni pelanggan 4" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- KONSULTAN -->
+<section id="konsultan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Konsultan MiG</span>
+      <h2>Kenali konsultan yang <span class="gold">sedia membantu</span> anda</h2>
+    </div>
+    <div class="founder reveal">
+      <img src="assets/konsultan-poster.webp" alt="Dr. Hakim, Founder MarhakimGold" loading="lazy">
+      <div>
+        <span class="role">Founder</span>
+        <h3 class="gold">Dr. Hakim</h3>
+        <p style="color:var(--muted);margin:12px 0 24px">Pengasas MarhakimGold yang membimbing pasukan konsultan MiG untuk membantu lebih ramai rakyat Malaysia mula menyimpan emas secara patuh syariah.</p>
+        <a class="btn btn-gold" href="https://wa.link/oxd84y" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp Kami</a>
+      </div>
+    </div>
+    <div class="team">
+      <div class="member reveal"><div class="ph"><img src="assets/k-1.webp" alt="Pn. Mawarni" loading="lazy"></div><h4>Pn. Mawarni</h4><small>Konsultan MiG</small></div>
+      <div class="member reveal"><div class="ph"><img src="assets/k-2.webp" alt="Pn. Huda" loading="lazy"></div><h4>Pn. Huda</h4><small>Konsultan MiG</small></div>
+      <div class="member reveal"><div class="ph"><img src="assets/k-3.webp" alt="En. Iqbal" loading="lazy"></div><h4>En. Iqbal</h4><small>Konsultan MiG</small></div>
+      <div class="member reveal"><div class="ph"><img src="assets/k-4.webp" alt="Pn. Firdaus" loading="lazy"></div><h4>Pn. Firdaus</h4><small>Konsultan MiG</small></div>
+      <div class="member reveal"><div class="ph"><img src="assets/k-5.webp" alt="Dr. Ishaq" loading="lazy"></div><h4>Dr. Ishaq</h4><small>Konsultan MiG</small></div>
+      <div class="member reveal"><div class="ph"><img src="assets/k-6.webp" alt="Dr. Ikram" loading="lazy"></div><h4>Dr. Ikram</h4><small>Konsultan MiG</small></div>
+      <div class="member reveal"><div class="ph"><img src="assets/k-7.webp" alt="Dr. Ikmal" loading="lazy"></div><h4>Dr. Ikmal</h4><small>Konsultan MiG</small></div>
+      <div class="member reveal"><div class="ph"><img src="assets/k-8.webp" alt="Cik Umaira" loading="lazy"></div><h4>Cik Umaira</h4><small>Konsultan MiG</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOSI -->
+<section class="alt" id="promosi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Promosi</span>
+      <h2>Tawaran <span class="gold">semasa</span></h2>
+      <p>Klik pada gambar untuk paparan penuh.</p>
+    </div>
+    <div class="grid g3">
+      <img class="shot reveal" src="assets/promo-1.webp" alt="Promosi emas percuma dengan pembelian alat bantu pendengaran Innohear" loading="lazy">
+      <img class="shot reveal" src="assets/promo-2.webp" alt="Miliki emas serendah RM50, daftar akaun uncang emas percuma" loading="lazy">
+      <img class="shot reveal" src="assets/promo-3.webp" alt="Belian terus produk emas KAB Gold" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- SOP -->
+<section id="sop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Manual SOP</span>
+      <h2>Panduan langkah demi langkah <span class="gold">akaun KAB</span></h2>
+      <p>Semua manual penggunaan sistem KAB Gold di satu tempat.</p>
+    </div>
+    <div class="sop reveal">
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige" target="_blank" rel="noopener">Pendaftaran Akaun</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/manual-log-masuk--dashboard" target="_blank" rel="noopener">Log Masuk &amp; Dashboard</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-kemaskini-butiran-peribadi" target="_blank" rel="noopener">Kemaskini Butiran Peribadi</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-kemaskini-password" target="_blank" rel="noopener">Kemaskini Password</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-kemaskini-pemegang-amanah" target="_blank" rel="noopener">Kemaskini Pemegang Amanah</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-kemaskini-butiran-akaun" target="_blank" rel="noopener">Kemaskini Butiran Akaun</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-semak-introducer" target="_blank" rel="noopener">Semak Introducer</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-semakan-harga-emas-semasa" target="_blank" rel="noopener">Semakan Harga Emas Semasa</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-pembelian-uncang-emas" target="_blank" rel="noopener">Pembelian Uncang Emas</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-pembelian-uncang-emas-2" target="_blank" rel="noopener">Pembelian Uncang Emas+</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-uncang-direct-debit-plan-untuk-uncang-emas" target="_blank" rel="noopener">Direct Debit Plan (Uncang Emas)</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-uncang-direct-debit-plan-untuk-uncang-emas-2" target="_blank" rel="noopener">Direct Debit Plan (Uncang Emas+)</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-semakan-belian-terus" target="_blank" rel="noopener">Semakan Belian Terus</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-semakan-belian-semula-oleh-pihak-kab" target="_blank" rel="noopener">Semakan Belian Semula (oleh KAB)</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-uncang-transfer" target="_blank" rel="noopener">Uncang Transfer</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-pembelian-produk" target="_blank" rel="noopener">Pembelian Produk</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-pendaftaran-joint-account" target="_blank" rel="noopener">Pendaftaran Joint Account</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-semakan-joint-account" target="_blank" rel="noopener">Semakan Joint Account</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-semakan-downline" target="_blank" rel="noopener">Semakan Downline</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-semakan-incentive" target="_blank" rel="noopener">Semakan Incentive</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-semakan-live-incentive" target="_blank" rel="noopener">Semakan Live Incentive</a>
+      <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-cara-log-keluar-akaun-log-out" target="_blank" rel="noopener">Log Keluar Akaun</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section class="alt" id="presentation">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">KAB Presentation</span>
+      <h2>Kenali <span class="gold">KAB Gold</span> dengan lebih dekat</h2>
+    </div>
+    <div class="embed reveal">
+      <iframe loading="lazy" src="https://www.canva.com/design/DAGyKozpT-0/wL91VVHFuGv0sErKY2-U-g/view?embed" allowfullscreen title="KAB Presentation"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Mula Hari Ini</span>
+      <h2>RM50 hari ini, <span class="gold">aset emas</span> untuk esok.</h2>
+      <p>Pendaftaran percuma. Konsultan kami sedia membimbing anda dari awal.</p>
+      <div class="hero-cta" style="justify-content:center;margin:0">
+        <a class="btn btn-gold" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Buka Akaun Sekarang <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="https://wa.link/oxd84y" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KORPORAT -->
+<section class="alt" id="korporat">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Info Korporat</span>
+      <h2>Hubungi <span class="gold">kami</span></h2>
+    </div>
+    <div class="contact">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Ibu Pejabat</h3><p>PS-2-1, Blok Pelangi Sentral, Pelangi Damansara PJU 6, Persiaran Surian, 47800 Petaling Jaya, Selangor</p></div>
+      <div class="card reveal"><div class="icon"><svg><use href="#i-wa"/></svg></div><h3>WhatsApp</h3><p><a href="https://wa.link/oxd84y" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700;font-size:1.1rem">+6011 5501 3449</a><br><small>* Untuk WhatsApp sahaja</small></p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a3 3 0 1 0-3-3M6 15a3 3 0 1 0 3 3M18 21a3 3 0 1 0-3-3M8.6 16.5l6.8-3M15.4 6.5l-6.8 3"/></svg></div><h3>Ikuti Kami</h3><p>Info, tips &amp; promosi terkini.</p>
+        <div class="socials">
+          <a href="https://shorturl.at/WkbFN" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/igemarhakim" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://www.tiktok.com/@marhakimigoldempire" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+          <a href="https://wa.link/oxd84y" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© <span id="yr"></span> MarhakimGold · Konsultan KAB Gold (Ref: KAB00013449)</div></footer>
+
+<a class="fab" href="https://wa.link/oxd84y" target="_blank" rel="noopener" aria-label="WhatsApp kami"><svg><use href="#i-wa"/></svg></a>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb');
+document.querySelectorAll('.shot,.poster-pair img').forEach(img=>img.addEventListener('click',()=>{lb.querySelector('img').src=img.src;lb.querySelector('img').alt=img.alt;lb.classList.add('on')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
