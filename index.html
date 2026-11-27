@@ -12,14 +12,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("mg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
   --bg:#0b0a08;--bg2:#13110d;--card:#1a1712;--line:#2e2919;
   --gold:#d4af37;--gold2:#f3d98b;--gold3:#a8822a;
   --text:#f4efe4;--muted:#b9b09c;
   --grad:linear-gradient(135deg,#f6e3a1 0%,#d4af37 45%,#9c7524 100%);
-  --r:18px;--max:1180px;
+  --gradtext:var(--grad);
+  --header:rgba(11,10,8,.82);--soft:rgba(255,255,255,.04);
+  --glow:rgba(212,175,55,.18);--shadow:0 40px 80px -30px rgba(0,0,0,.9);
+  --cta:linear-gradient(180deg,#1d1810,#0f0d09);
+  --r:18px;--max:1180px;color-scheme:dark;
 }
+:root[data-theme="light"]{
+  --bg:#fbf8f1;--bg2:#f3ede0;--card:#ffffff;--line:#e6dcc4;
+  --gold:#a8822a;--gold2:#7a5c12;--text:#1d1a14;--muted:#5d5545;
+  --gradtext:linear-gradient(135deg,#b8902e 0%,#8a6614 60%,#6b4e0c 100%);
+  --header:rgba(251,248,241,.88);--soft:rgba(0,0,0,.03);
+  --glow:rgba(212,175,55,.22);--shadow:0 30px 60px -30px rgba(80,60,10,.35);
+  --cta:linear-gradient(180deg,#fff7e2,#f3e6c2);color-scheme:light;
+}
+body,header,.card,.alt,.member,.state,.list li,.sop a{transition:background-color .3s,border-color .3s,color .3s}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--gold);color:#1a1405;padding:10px 16px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -27,7 +44,7 @@ img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:1.1;letter-spacing:.2px}
-.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{background:var(--gradtext);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
 section{padding:96px 0;position:relative}
 .sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
@@ -44,17 +61,17 @@ section{padding:96px 0;position:relative}
 .btn svg{width:20px;height:20px}
 
 /* nav */
-header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,10,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+header{position:fixed;inset:0 0 auto;z-index:50;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:70px;max-width:1480px}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700}
 .brand img{width:42px;height:42px}
-.menu{display:flex;gap:22px;font-size:.88rem;white-space:nowrap;font-weight:600;color:var(--muted)}
+.menu{display:flex;gap:20px;font-size:.87rem;white-space:nowrap;font-weight:600;color:var(--muted)}
 .menu a:hover{color:var(--gold2)}
-.nav .btn{padding:10px 20px;font-size:.88rem}
+.nav .btn{padding:10px 20px;font-size:.88rem;white-space:nowrap}
 .burger{display:none;background:none;border:0;color:var(--text);cursor:pointer}
 .burger svg{width:28px;height:28px}
-@media(max-width:1240px){
-  .menu{position:fixed;top:70px;left:0;right:0;flex-direction:column;gap:0;background:#0b0a08;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
+@media(max-width:1500px){
+  .menu{position:fixed;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
   .menu.open{max-height:520px}
   .menu a{padding:14px 20px;border-top:1px solid var(--line)}
   .burger{display:block}
@@ -63,17 +80,17 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,10,8,.82);bac
 
 /* hero */
 .hero{padding:150px 0 90px;background:
-  radial-gradient(900px 500px at 85% 20%,rgba(212,175,55,.18),transparent 60%),
+  radial-gradient(900px 500px at 85% 20%,var(--glow),transparent 60%),
   radial-gradient(700px 400px at 0% 100%,rgba(212,175,55,.08),transparent 60%),var(--bg)}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:22px}
 .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:32px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
 .trust{display:flex;flex-wrap:wrap;gap:10px}
-.chip{font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--gold2)}
+.chip{font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--gold2)}
 .hero-img{position:relative}
-.hero-img img{border-radius:24px;border:1px solid rgba(212,175,55,.35);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 8px rgba(212,175,55,.06)}
-.hero-badge{position:absolute;left:-24px;bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
+.hero-img img{border-radius:24px;border:1px solid rgba(212,175,55,.35);box-shadow:var(--shadow),0 0 0 8px rgba(212,175,55,.06)}
+.hero-badge{position:absolute;left:-24px;bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
 .hero-badge img{width:46px;height:46px;border:0;box-shadow:none;border-radius:50%}
 .hero-badge b{display:block;font-size:1.25rem;color:var(--gold2)}
 .hero-badge span{font-size:.8rem;color:var(--muted)}
@@ -96,7 +113,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,10,8,.82);bac
 /* steps */
 .steps{counter-reset:s}
 .step{position:relative;padding-top:88px}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:22px;left:28px;font-family:"Cormorant Garamond",serif;font-size:3.2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:22px;left:28px;font-family:"Cormorant Garamond",serif;font-size:3.2rem;font-weight:700;background:var(--gradtext);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
 
 /* sedar */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -116,7 +133,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,10,8,.82);bac
 .state{break-inside:avoid;margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .state h4{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 .state ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.state li{font-size:.85rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.state li{font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
 .partner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px;padding:22px 26px;border-radius:var(--r);border:1px solid rgba(212,175,55,.35);background:linear-gradient(120deg,rgba(212,175,55,.12),transparent)}
 .partner p{max-width:640px}
 
@@ -153,7 +170,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,10,8,.82);bac
 
 /* cta band */
 .cta-band{text-align:center;padding:80px 28px;border-radius:28px;background:
-  radial-gradient(600px 300px at 50% 0%,rgba(243,217,139,.25),transparent 70%),linear-gradient(180deg,#1d1810,#0f0d09);border:1px solid rgba(212,175,55,.4)}
+  radial-gradient(600px 300px at 50% 0%,var(--glow),transparent 70%),var(--cta);border:1px solid rgba(212,175,55,.4)}
 .cta-band h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px}
 .cta-band p{color:var(--muted);margin-bottom:30px}
 
@@ -172,6 +189,60 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .fab:hover{transform:scale(1.08)}
 .fab svg{width:30px;height:30px;color:#fff}
 
+/* theme toggle */
+.tools{display:flex;align-items:center;gap:10px}
+.theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--gold2);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.theme-btn:hover{border-color:var(--gold)}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .sun{display:none}
+:root[data-theme="light"] .theme-btn .sun{display:block}
+:root[data-theme="light"] .theme-btn .moon{display:none}
+
+/* carousel */
+.carousel{position:relative}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc(50% - 10px);scroll-snap-align:start}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media(max-width:700px){.slide{flex-basis:88%}}
+.car-ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:24px}
+.car-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold2);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.car-btn:hover{border-color:var(--gold)}
+.car-btn svg{width:20px;height:20px}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:999px;border:0;background:var(--line);cursor:pointer;transition:.25s;padding:0}
+.dots button[aria-current="true"]{width:26px;background:var(--gold)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.calc-in{padding:36px;display:grid;gap:26px}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem;margin-bottom:10px}
+.field label output{color:var(--gold2);font-weight:800}
+.field input[type=range]{width:100%;accent-color:var(--gold);height:6px;cursor:pointer}
+.field .num-in{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px}
+.field .num-in span{color:var(--muted);font-weight:700;font-size:.9rem}
+.field .num-in input{flex:1;background:none;border:0;color:var(--text);font:inherit;font-weight:700;padding:13px 10px;min-width:0}
+.field .num-in input:focus{outline:none}
+.field .num-in:focus-within{border-color:var(--gold)}
+.field small{display:block;color:var(--muted);font-size:.8rem;margin-top:6px}
+.calc-out{padding:36px;background:radial-gradient(500px 300px at 80% 0%,var(--glow),transparent 70%),var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:22px}
+@media(max-width:860px){.calc-out{border-left:0;border-top:1px solid var(--line)}}
+.big{font-family:"Cormorant Garamond",serif;font-size:clamp(2.8rem,6vw,4rem);font-weight:700;line-height:1}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.kv b{color:var(--gold2)}
+.note{font-size:.78rem;color:var(--muted)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .2s}
+.faq details[open]{border-color:rgba(212,175,55,.55)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/14px no-repeat;border:1px solid var(--line);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .ans{padding:0 24px 22px;color:var(--muted);font-size:.95rem}
+
 /* lightbox */
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;place-items:center;padding:20px;cursor:zoom-out}
 .lb.on{display:grid}
@@ -183,6 +254,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Langkau ke kandungan</a>
 
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></symbol>
@@ -203,14 +275,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <a href="#promosi">Promosi</a>
       <a href="#sop">Manual SOP</a>
       <a href="#presentation">KAB Presentation</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#faq">FAQ</a>
       <a href="#korporat">Info Korporat</a>
     </nav>
+    <div class="tools">
     <a class="btn btn-gold" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Buka Akaun</a>
-    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Tukar tema terang/gelap"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="const m=document.getElementById('menu');this.setAttribute('aria-expanded',m.classList.toggle('open'))"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
 
 <!-- HERO -->
+<main id="main">
 <section class="hero" id="home">
   <div class="wrap hero-grid">
     <div class="reveal">
@@ -330,11 +408,18 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <h2>Apa kata <span class="gold">penyimpan emas</span> kami</h2>
       <p>Kisah sebenar pelanggan yang telah mula menyimpan emas bersama MarhakimGold.</p>
     </div>
-    <div class="masonry reveal">
-      <img class="shot" src="assets/testi-1.webp" alt="Testimoni pelanggan 1" loading="lazy">
-      <img class="shot" src="assets/testi-2.webp" alt="Testimoni pelanggan 2" loading="lazy">
-      <img class="shot" src="assets/testi-3.webp" alt="Testimoni pelanggan 3" loading="lazy">
-      <img class="shot" src="assets/testi-4.webp" alt="Testimoni pelanggan 4" loading="lazy">
+    <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="Testimoni pelanggan">
+      <div class="track" id="track" tabindex="0">
+        <div class="slide" aria-label="1 daripada 4"><img class="shot" src="assets/testi-1.webp" alt="Testimoni pelanggan 1" loading="lazy"></div>
+        <div class="slide" aria-label="2 daripada 4"><img class="shot" src="assets/testi-2.webp" alt="Testimoni pelanggan 2" loading="lazy"></div>
+        <div class="slide" aria-label="3 daripada 4"><img class="shot" src="assets/testi-3.webp" alt="Testimoni pelanggan 3" loading="lazy"></div>
+        <div class="slide" aria-label="4 daripada 4"><img class="shot" src="assets/testi-4.webp" alt="Testimoni pelanggan 4" loading="lazy"></div>
+      </div>
+      <div class="car-ctrl">
+        <button class="car-btn" id="prev" type="button" aria-label="Testimoni sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button class="car-btn" id="next" type="button" aria-label="Testimoni seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -432,6 +517,63 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 </section>
 
+<!-- KALKULATOR -->
+<section id="kalkulator">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kalkulator Emas</span>
+      <h2>Berapa gram emas <span class="gold">anda boleh kumpul?</span></h2>
+      <p>Laraskan simpanan bulanan dan tempoh untuk lihat anggaran.</p>
+    </div>
+    <div class="calc reveal">
+      <form class="calc-in" id="calc" onsubmit="return false">
+        <div class="field">
+          <label for="monthly">Simpanan sebulan <output id="monthlyOut">RM100</output></label>
+          <input type="range" id="monthly" min="50" max="2000" step="50" value="100">
+        </div>
+        <div class="field">
+          <label for="years">Tempoh <output id="yearsOut">5 tahun</output></label>
+          <input type="range" id="years" min="1" max="30" step="1" value="5">
+        </div>
+        <div class="field">
+          <label for="price">Harga emas semasa (per gram)</label>
+          <div class="num-in"><span>RM</span><input type="number" id="price" min="1" step="0.01" value="500" inputmode="decimal"></div>
+          <small>Semak harga terkini dalam app KAB Gold dan masukkan di sini.</small>
+        </div>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <div><span class="eyebrow" style="margin-bottom:6px">Anggaran emas terkumpul</span>
+          <div class="big gold" id="grams">12.00 g</div></div>
+        <div>
+          <div class="kv"><span>Jumlah simpanan</span><b id="total">RM6,000</b></div>
+          <div class="kv"><span>Bilangan bulan</span><b id="months">60</b></div>
+        </div>
+        <a class="btn btn-gold" style="justify-content:center" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Mula Simpan Sekarang <svg><use href="#i-arrow"/></svg></a>
+        <p class="note">*Anggaran berdasarkan harga yang dimasukkan, tidak termasuk perubahan harga emas atau caj. Bukan nasihat pelaburan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Soalan Lazim</span>
+      <h2>Ada <span class="gold">soalan?</span></h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Berapa minimum untuk mula simpan emas?</summary><div class="ans">Anda boleh mula serendah <b>RM50</b>. Pendaftaran akaun Uncang Emas KAB Gold adalah percuma.</div></details>
+      <details><summary>Adakah KAB Gold patuh syariah?</summary><div class="ans">Ya. KAB Gold patuh syariah dan dipandu oleh penasihat syariah. Syarikat ini 100% milik Bumiputera Muslim.</div></details>
+      <details><summary>Bolehkah saya keluarkan emas fizikal?</summary><div class="ans">Boleh. Simpanan dalam Uncang Emas 100% boleh difizikalkan apabila anda perlukannya.</div></details>
+      <details><summary>Bolehkah emas KAB dipajak di Ar-Rahnu?</summary><div class="ans">Boleh. Produk KAB Gold diterima di rangkaian Ar-Rahnu termasuk Koop Sahabat. Lihat senarai lokasi di bahagian <a href="#ar-rahnu" style="color:var(--gold2);font-weight:700">Ar-Rahnu</a>.</div></details>
+      <details><summary>Bagaimana cara daftar akaun?</summary><div class="ans">Klik butang <b>Buka Akaun</b>, isi maklumat dan lengkapkan pendaftaran. Panduan penuh ada di <a href="#sop" style="color:var(--gold2);font-weight:700">Manual SOP</a>.</div></details>
+      <details><summary>Boleh simpan secara automatik setiap bulan?</summary><div class="ans">Boleh, melalui <b>Uncang Direct Debit Plan</b>. Rujuk manual “Direct Debit Plan” dalam seksyen Manual SOP.</div></details>
+      <details><summary>Siapa boleh saya hubungi untuk bantuan?</summary><div class="ans">WhatsApp konsultan kami di <a href="https://wa.link/oxd84y" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">+6011 5501 3449</a>.</div></details>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section>
   <div class="wrap">
@@ -469,12 +611,33 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 </section>
 
+</main>
+
 <footer><div class="wrap">© <span id="yr"></span> MarhakimGold · Konsultan KAB Gold (Ref: KAB00013449)</div></footer>
 
 <a class="fab" href="https://wa.link/oxd84y" target="_blank" rel="noopener" aria-label="WhatsApp kami"><svg><use href="#i-wa"/></svg></a>
 <div class="lb" id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
 
 <script>
+(function(){const r=document.documentElement,b=document.getElementById('themeBtn');
+ function set(t){r.setAttribute('data-theme',t);try{localStorage.setItem('mg-theme',t)}catch(e){}}
+ b.addEventListener('click',()=>set(r.getAttribute('data-theme')==='light'?'dark':'light'));})();
+(function(){const t=document.getElementById('track'),s=[...t.children],d=document.getElementById('dots');
+ s.forEach((_,i)=>{const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Testimoni '+(i+1));x.onclick=()=>go(i);d.appendChild(x)});
+ const step=()=>s[0].getBoundingClientRect().width+20;
+ const cur=()=>Math.round(t.scrollLeft/step());
+ function go(i){t.scrollTo({left:Math.max(0,Math.min(i,s.length-1))*step()})}
+ function upd(){const c=cur();[...d.children].forEach((x,i)=>x.setAttribute('aria-current',i===c))}
+ document.getElementById('prev').onclick=()=>go(cur()-1);
+ document.getElementById('next').onclick=()=>go(cur()+1);
+ t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});upd();})();
+(function(){const $=id=>document.getElementById(id),f=new Intl.NumberFormat('ms-MY');
+ function calc(){const m=+$('monthly').value,y=+$('years').value,p=Math.max(+$('price').value||0,0);
+  const n=y*12,tot=m*n;$('monthlyOut').textContent='RM'+f.format(m);$('yearsOut').textContent=y+' tahun';
+  $('total').textContent='RM'+f.format(tot);$('months').textContent=n;
+  $('grams').textContent=p?(tot/p).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2})+' g':'– g';}
+ ['monthly','years','price'].forEach(i=>$(i).addEventListener('input',calc));calc();})();
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
