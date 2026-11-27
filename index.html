@@ -250,10 +250,59 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.stagger>*{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.stagger.in>*{opacity:1;transform:none}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+header.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+header .nav{transition:height .3s}
+header.scrolled .nav{height:60px}
+.menu a{position:relative;transition:color .2s}
+.menu a.active{color:var(--gold2)}
+@media(min-width:1501px){.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:transform .3s}.menu a.active::after{transform:scaleX(1)}}
+
+/* hero motion */
+.hero-img img:first-child{will-change:transform}
+.hero-badge{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.hero h1 .gold{background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:.55;will-change:transform}
+.orb.a{width:340px;height:340px;background:var(--glow);top:12%;right:4%}
+.orb.b{width:260px;height:260px;background:var(--glow);bottom:-60px;left:8%}
+.hero{overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stat{background:var(--card);padding:28px 18px;text-align:center}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1;font-weight:700;margin-bottom:8px}
+.stat>span{color:var(--muted);font-size:.88rem;font-weight:600;line-height:1.35;display:block}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stats-sec{padding:0;margin-top:-46px;position:relative;z-index:2}
+
+/* steps line */
+.steps{position:relative}
+.steps-line{position:absolute;left:0;right:0;top:46px;height:2px;background:var(--line);z-index:0;border-radius:2px;overflow:hidden}
+.steps-line i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.steps .card{position:relative;z-index:1}
+@media(max-width:960px){.steps-line{display:none}}
+
+/* image hover zoom */
+.shot,.poster-pair img{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.shot:hover,.poster-pair img:hover{transform:scale(1.02)}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal,.stagger>*{opacity:1!important;transform:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .hero-badge,.hero h1 .gold{animation:none}
+  .progress{display:none}
+}
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Langkau ke kandungan</a>
 
 <svg width="0" height="0" style="position:absolute">
@@ -290,6 +339,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <!-- HERO -->
 <main id="main">
 <section class="hero" id="home">
+  <span class="orb a" data-speed="-0.15" aria-hidden="true"></span><span class="orb b" data-speed="0.1" aria-hidden="true"></span>
   <div class="wrap hero-grid">
     <div class="reveal">
       <span class="eyebrow">Selamat Datang ke MarhakimGold</span>
@@ -307,8 +357,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       </div>
     </div>
     <div class="hero-img reveal">
-      <img src="assets/hero-rm50.webp" alt="Simpan emas anda serendah RM50" width="800" height="800">
+      <img src="assets/hero-rm50.webp" alt="Simpan emas anda serendah RM50" width="800" height="800" data-speed="0.08" fetchpriority="high">
       <div class="hero-badge"><img src="assets/logo.webp" alt=""><div><b>Serendah RM50</b><span>Akaun uncang emas percuma</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-sec" aria-label="Fakta ringkas">
+  <div class="wrap">
+    <div class="stats stagger">
+      <div class="stat"><b class="gold">RM<span data-count="50">50</span></b><span>Minimum untuk mula</span></div>
+      <div class="stat"><b class="gold"><span data-count="34">34</span>+</b><span>Lokasi Ar-Rahnu rakan</span></div>
+      <div class="stat"><b class="gold"><span data-count="12">12</span></b><span>Negeri diliputi</span></div>
+      <div class="stat"><b class="gold"><span data-count="9">9</span></b><span>Konsultan MiG</span></div>
     </div>
   </div>
 </section>
@@ -320,11 +381,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <span class="eyebrow">Kenapa KAB Gold</span>
       <h2>Simpanan emas yang <span class="gold">anda boleh percaya</span></h2>
     </div>
-    <div class="grid g4">
-      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Patuh Syariah</h3><p>Disahkan dan dipandu oleh penasihat syariah.</p></div>
-      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div><h3>100% Bumiputera</h3><p>Syarikat 100% milik Bumiputera Muslim.</p></div>
-      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l3-8h12l3 8z"/><path d="M8 9l1.5-4h5L16 9"/></svg></div><h3>Emas Fizikal</h3><p>Simpanan anda 100% boleh ditukar kepada emas fizikal.</p></div>
-      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></div><h3>Mesra Ar-Rahnu</h3><p>Diterima di rangkaian Ar-Rahnu seluruh Malaysia.</p></div>
+    <div class="grid g4 stagger">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Patuh Syariah</h3><p>Disahkan dan dipandu oleh penasihat syariah.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div><h3>100% Bumiputera</h3><p>Syarikat 100% milik Bumiputera Muslim.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l3-8h12l3 8z"/><path d="M8 9l1.5-4h5L16 9"/></svg></div><h3>Emas Fizikal</h3><p>Simpanan anda 100% boleh ditukar kepada emas fizikal.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg></div><h3>Mesra Ar-Rahnu</h3><p>Diterima di rangkaian Ar-Rahnu seluruh Malaysia.</p></div>
     </div>
   </div>
 </section>
@@ -336,10 +397,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <span class="eyebrow">Mudah &amp; Selamat</span>
       <h2>3 langkah mula <span class="gold">simpan emas</span></h2>
     </div>
-    <div class="grid g3 steps">
-      <div class="card step reveal"><h3>Daftar akaun</h3><p>Klik “Buka Akaun” atau imbas kod QR. Pendaftaran percuma.</p></div>
-      <div class="card step reveal"><h3>Beli serendah RM50</h3><p>Beli emas ke dalam Uncang Emas anda, mengikut kemampuan.</p></div>
-      <div class="card step reveal"><h3>Simpan atau keluarkan</h3><p>Terus simpan untuk masa depan, atau keluarkan sebagai emas fizikal bila perlu.</p></div>
+    <div class="grid g3 steps stagger" id="steps"><div class="steps-line" aria-hidden="true"><i></i></div>
+      <div class="card step"><h3>Daftar akaun</h3><p>Klik “Buka Akaun” atau imbas kod QR. Pendaftaran percuma.</p></div>
+      <div class="card step"><h3>Beli serendah RM50</h3><p>Beli emas ke dalam Uncang Emas anda, mengikut kemampuan.</p></div>
+      <div class="card step"><h3>Simpan atau keluarkan</h3><p>Terus simpan untuk masa depan, atau keluarkan sebagai emas fizikal bila perlu.</p></div>
     </div>
     <div style="text-align:center;margin-top:40px" class="reveal"><a class="btn btn-gold" href="https://app.kabgold.my/register?ref=KAB00013449" target="_blank" rel="noopener">Mula Sekarang <svg><use href="#i-arrow"/></svg></a></div>
   </div>
@@ -440,15 +501,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
         <a class="btn btn-gold" href="https://wa.link/oxd84y" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp Kami</a>
       </div>
     </div>
-    <div class="team">
-      <div class="member reveal"><div class="ph"><img src="assets/k-1.webp" alt="Pn. Mawarni" loading="lazy"></div><h4>Pn. Mawarni</h4><small>Konsultan MiG</small></div>
-      <div class="member reveal"><div class="ph"><img src="assets/k-2.webp" alt="Pn. Huda" loading="lazy"></div><h4>Pn. Huda</h4><small>Konsultan MiG</small></div>
-      <div class="member reveal"><div class="ph"><img src="assets/k-3.webp" alt="En. Iqbal" loading="lazy"></div><h4>En. Iqbal</h4><small>Konsultan MiG</small></div>
-      <div class="member reveal"><div class="ph"><img src="assets/k-4.webp" alt="Pn. Firdaus" loading="lazy"></div><h4>Pn. Firdaus</h4><small>Konsultan MiG</small></div>
-      <div class="member reveal"><div class="ph"><img src="assets/k-5.webp" alt="Dr. Ishaq" loading="lazy"></div><h4>Dr. Ishaq</h4><small>Konsultan MiG</small></div>
-      <div class="member reveal"><div class="ph"><img src="assets/k-6.webp" alt="Dr. Ikram" loading="lazy"></div><h4>Dr. Ikram</h4><small>Konsultan MiG</small></div>
-      <div class="member reveal"><div class="ph"><img src="assets/k-7.webp" alt="Dr. Ikmal" loading="lazy"></div><h4>Dr. Ikmal</h4><small>Konsultan MiG</small></div>
-      <div class="member reveal"><div class="ph"><img src="assets/k-8.webp" alt="Cik Umaira" loading="lazy"></div><h4>Cik Umaira</h4><small>Konsultan MiG</small></div>
+    <div class="team stagger">
+      <div class="member"><div class="ph"><img src="assets/k-1.webp" alt="Pn. Mawarni" loading="lazy"></div><h4>Pn. Mawarni</h4><small>Konsultan MiG</small></div>
+      <div class="member"><div class="ph"><img src="assets/k-2.webp" alt="Pn. Huda" loading="lazy"></div><h4>Pn. Huda</h4><small>Konsultan MiG</small></div>
+      <div class="member"><div class="ph"><img src="assets/k-3.webp" alt="En. Iqbal" loading="lazy"></div><h4>En. Iqbal</h4><small>Konsultan MiG</small></div>
+      <div class="member"><div class="ph"><img src="assets/k-4.webp" alt="Pn. Firdaus" loading="lazy"></div><h4>Pn. Firdaus</h4><small>Konsultan MiG</small></div>
+      <div class="member"><div class="ph"><img src="assets/k-5.webp" alt="Dr. Ishaq" loading="lazy"></div><h4>Dr. Ishaq</h4><small>Konsultan MiG</small></div>
+      <div class="member"><div class="ph"><img src="assets/k-6.webp" alt="Dr. Ikram" loading="lazy"></div><h4>Dr. Ikram</h4><small>Konsultan MiG</small></div>
+      <div class="member"><div class="ph"><img src="assets/k-7.webp" alt="Dr. Ikmal" loading="lazy"></div><h4>Dr. Ikmal</h4><small>Konsultan MiG</small></div>
+      <div class="member"><div class="ph"><img src="assets/k-8.webp" alt="Cik Umaira" loading="lazy"></div><h4>Cik Umaira</h4><small>Konsultan MiG</small></div>
     </div>
   </div>
 </section>
@@ -477,7 +538,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <h2>Panduan langkah demi langkah <span class="gold">akaun KAB</span></h2>
       <p>Semua manual penggunaan sistem KAB Gold di satu tempat.</p>
     </div>
-    <div class="sop reveal">
+    <div class="sop stagger">
       <a href="https://marhakimigold.my.canva.site/manual-sop-mige" target="_blank" rel="noopener">Pendaftaran Akaun</a>
       <a href="https://marhakimigold.my.canva.site/manual-sop-mige/manual-log-masuk--dashboard" target="_blank" rel="noopener">Log Masuk &amp; Dashboard</a>
       <a href="https://marhakimigold.my.canva.site/manual-sop-mige/#manual-kemaskini-butiran-peribadi" target="_blank" rel="noopener">Kemaskini Butiran Peribadi</a>
@@ -596,10 +657,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <span class="eyebrow">Info Korporat</span>
       <h2>Hubungi <span class="gold">kami</span></h2>
     </div>
-    <div class="contact">
-      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Ibu Pejabat</h3><p>PS-2-1, Blok Pelangi Sentral, Pelangi Damansara PJU 6, Persiaran Surian, 47800 Petaling Jaya, Selangor</p></div>
-      <div class="card reveal"><div class="icon"><svg><use href="#i-wa"/></svg></div><h3>WhatsApp</h3><p><a href="https://wa.link/oxd84y" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700;font-size:1.1rem">+6011 5501 3449</a><br><small>* Untuk WhatsApp sahaja</small></p></div>
-      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a3 3 0 1 0-3-3M6 15a3 3 0 1 0 3 3M18 21a3 3 0 1 0-3-3M8.6 16.5l6.8-3M15.4 6.5l-6.8 3"/></svg></div><h3>Ikuti Kami</h3><p>Info, tips &amp; promosi terkini.</p>
+    <div class="contact stagger">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Ibu Pejabat</h3><p>PS-2-1, Blok Pelangi Sentral, Pelangi Damansara PJU 6, Persiaran Surian, 47800 Petaling Jaya, Selangor</p></div>
+      <div class="card"><div class="icon"><svg><use href="#i-wa"/></svg></div><h3>WhatsApp</h3><p><a href="https://wa.link/oxd84y" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700;font-size:1.1rem">+6011 5501 3449</a><br><small>* Untuk WhatsApp sahaja</small></p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a3 3 0 1 0-3-3M6 15a3 3 0 1 0 3 3M18 21a3 3 0 1 0-3-3M8.6 16.5l6.8-3M15.4 6.5l-6.8 3"/></svg></div><h3>Ikuti Kami</h3><p>Info, tips &amp; promosi terkini.</p>
         <div class="socials">
           <a href="https://shorturl.at/WkbFN" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
           <a href="https://www.instagram.com/igemarhakim" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
@@ -640,8 +701,25 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  ['monthly','years','price'].forEach(i=>$(i).addEventListener('input',calc));calc();})();
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.stagger').forEach(g=>[...g.children].filter(c=>!c.classList.contains('steps-line')).forEach((c,i)=>c.style.setProperty('--i',i%8)));
+function countUp(el){const end=+el.dataset.count;if(RM){el.textContent=end;return}const t0=performance.now(),d=1400;
+ (function f(t){const k=Math.min((t-t0)/d,1),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{if(!RM)el.textContent='0'});
+/* scroll-linked: progress, header, parallax, steps line */
+(function(){const bar=document.getElementById('progress'),hd=document.querySelector('header'),par=[...document.querySelectorAll('[data-speed]')],st=document.getElementById('steps'),line=st&&st.querySelector('.steps-line');let tick=false;
+ function upd(){tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(h>0?y/h:0)+')';hd.classList.toggle('scrolled',y>20);
+  if(!RM){if(y<innerHeight*1.2)par.forEach(el=>el.style.transform='translate3d(0,'+(y*+el.dataset.speed)+'px,0)');
+   if(line){const r=st.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.3),0),1);line.style.setProperty('--p',p)}}
+  else if(line)line.style.setProperty('--p',1)}
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();})();
+/* active nav link */
+(function(){const links=[...document.querySelectorAll('#menu a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current')});const a=map.get(e.target.id);if(a){a.classList.add('active');a.setAttribute('aria-current','true')}}}),{rootMargin:'-45% 0px -50% 0px'});
+ map.forEach((_,id)=>{const el=document.getElementById(id);if(el)so.observe(el)});})();
 const lb=document.getElementById('lb');
 document.querySelectorAll('.shot,.poster-pair img').forEach(img=>img.addEventListener('click',()=>{lb.querySelector('img').src=img.src;lb.querySelector('img').alt=img.alt;lb.classList.add('on')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
